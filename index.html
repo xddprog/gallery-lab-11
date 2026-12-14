@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Галерея артефактов — коллекция иллюстраций</title>
+  <meta name="description" content="Соберите коллекцию иллюстраций, распределите работы по категориям и отметьте любимые изображения.">
+  <meta name="keywords" content="галерея, иллюстрации, пейзажи, архитектура, избранное">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Галерея артефактов">
+  <meta property="og:description" content="Пейзажи и архитектура в интерактивной коллекции иллюстраций.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Галерея артефактов">
+  <meta name="twitter:description" content="Создайте свою коллекцию иллюстраций.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Галерея артефактов</h1>
+      <button id="theme" aria-pressed="false">☾ Тёмная тема</button>
+    </header>
+    <form class="add-form" novalidate>
+      <label>Название<input id="artifact-title" placeholder="Например, Закат" maxlength="80" required></label>
+      <label>Категория<input id="artifact-category" placeholder="Например, Пейзажи" maxlength="40" required></label>
+      <label>URL изображения<input id="artifact-image" type="url" placeholder="https://example.com/image.jpg" required></label>
+      <button id="add-btn">Добавить артефакт</button>
+      <p id="banner" role="alert" hidden></p>
+    </form>
+    <section aria-labelledby="collection">
+      <div class="toolbar">
+        <h2 id="collection">Коллекция <span id="counter" aria-live="polite"></span></h2>
+        <input type="search" id="search" aria-label="Поиск по категории" placeholder="Поиск по категории">
+      </div>
+      <nav aria-label="Фильтры">
+        <div id="tabs"></div>
+        <button id="favorites" aria-pressed="false">♡ Избранное</button>
+      </nav>
+      <div id="gallery"></div>
+      <p id="empty" hidden></p>
+    </section>
+  </main>
+  <dialog aria-labelledby="detail-title">
+    <img id="detail-image" src="images/bay.webp" alt="" loading="lazy">
+    <div class="info">
+      <h2 id="detail-title">Просмотр иллюстрации</h2>
+      <p id="detail-category"></p>
+      <p id="detail-status"></p>
+      <button id="close" autofocus>Закрыть</button>
+    </div>
+  </dialog>
+</body>
+</html>
